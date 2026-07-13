@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>upload
+    </title>
+
+    <style>
+        body{
+            /* The image used */
+  background-image: url("back1.jpg");
+
+  
+  backdrop-filter: blur(8px);
+  
+
+  /* Full height */
+  height: 100%;
+
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+        
+        form {
+            border: 3px solid #f1f1f1;
+            box-shadow: inset 30px 20px 40px blanchedalmond ;
+          }
+          
+        
+          /* Set a style for all buttons */
+          input {
+            background-color: #040b04;
+            color: white;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+          }
+          
+          /* Add a hover effect for buttons */
+          input:hover {
+            opacity: 0.8;
+          }
+          
+    </style>
+</head>
+<body>
+  <h1 style="font-size: 2.3em; color:rgb(20, 45, 45)">AI BASED SYSYEM TO CHECK FOR ERROS</h1>
+  <h2 style="background:to rigth,#202030,rgb(20, 45, 45); color:none;  ">Upload Your Python Code for Analysis</h2>
+  <form id="uploadForm" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".py" required>
+      <button type="submit">Analyze</button>
+  </form>
+  <pre id="result"></pre>
+
+  <script>
+      document.getElementById("uploadForm").onsubmit = async (e) => {
+          e.preventDefault();
+          const formData = new FormData(e.target);
+
+          const response = await fetch("index.php", {
+              method: "POST",
+              body: formData
+          });
+
+          const result = await response.json();
+          document.getElementById("result").innerText = JSON.stringify(result, null, 4);
+      };
+  </script>
+</body>
+</html>
